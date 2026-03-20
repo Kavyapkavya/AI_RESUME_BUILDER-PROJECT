@@ -1,0 +1,155 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Checks if the request is made by the user with the given userId.
+     * @param {string} userId - The user ID to check against.
+     * @return {bool} True if the request is made by the specified user, false otherwise.
+     */
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    /**
+     * @description Checks if the request is made by an existing owner.
+     * @param {string} userId - The user ID to check against.
+     * @return {bool} True if the request is made by the specified user and the resource exists, false otherwise.
+     */
+    function isExistingOwner(userId) {
+        return isOwner(userId) && exists( /databases/$(database)/documents/users/$(userId));
+    }
+
+    /**
+     * @description Checks if the user is signed in.
+     * @return {bool} True if the user is signed in, false otherwise.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * @description Rules for the /users/{userId} collection.
+     * @path /users/{userId}
+     * @allow (create) User with ID 'user123' can create their own profile: request.auth.uid == 'user123'
+     * @allow (get) User with ID 'user123' can read their profile: request.auth.uid == 'user123'
+     * @allow (update) User with ID 'user123' can update their profile: request.auth.uid == 'user123'
+     * @allow (delete) User with ID 'user123' can delete their profile: request.auth.uid == 'user123'
+     * @deny (create) User with ID 'user456' cannot create a profile for user 'user123': request.auth.uid != 'user123'
+     * @principle Enforces document ownership for all operations.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false; // Listing all users is not permitted.
+      allow create: if isOwner(userId);
+      allow update: if isOwner(userId) && isExistingOwner(userId);
+      allow delete: if isOwner(userId) && isExistingOwner(userId);
+    }
+
+    /**
+     * @description Rules for the /users/{userId}/resumes/{resumeId} collection.
+     * @path /users/{userId}/resumes/{resumeId}
+     * @allow (create) User with ID 'user123' can create a resume under their profile: request.auth.uid == 'user123'
+     * @allow (get) User with ID 'user123' can read a resume under their profile: request.auth.uid == 'user123'
+     * @allow (update) User with ID 'user123' can update a resume under their profile: request.auth.uid == 'user123'
+     * @allow (delete) User with ID 'user123' can delete a resume under their profile: request.auth.uid == 'user123'
+     * @deny (create) User with ID 'user456' cannot create a resume under user 'user123' profile: request.auth.uid != 'user123'
+     * @principle Enforces document ownership for all operations.
+     */
+    match /users/{userId}/resumes/{resumeId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId);
+      allow update: if isOwner(userId) && isExistingOwner(userId);
+      allow delete: if isOwner(userId) && isExistingOwner(userId);
+    }
+
+    /**
+     * @description Rules for the /jobs/{jobId} collection.
+     * @path /jobs/{jobId}
+     * @allow (get) Any user can read job postings.
+     * @allow (list) Any user can list job postings.
+     * @deny (create) No one can create job postings through the client.
+     * @deny (update) No one can update job postings through the client.
+     * @deny (delete) No one can delete job postings through the client.
+     */
+    match /jobs/{jobId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Rules for the /job_matches/{jobMatchId} collection.
+     * @path /job_matches/{jobMatchId}
+     * @allow (get) Any user can read job matches.
+     * @allow (list) Any user can list job matches.
+     * @deny (create) No one can create job matches through the client.
+     * @deny (update) No one can update job matches through the client.
+     * @deny (delete) No one can delete job matches through the client.
+     */
+    match /job_matches/{jobMatchId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Rules for the /users/{userId}/job_alerts/{jobAlertId} collection.
+     * @path /users/{userId}/job_alerts/{jobAlertId}
+     * @allow (create) User with ID 'user123' can create a job alert under their profile: request.auth.uid == 'user123'
+     * @allow (get) User with ID 'user123' can read a job alert under their profile: request.auth.uid == 'user123'
+     * @allow (update) User with ID 'user123' can update a job alert under their profile: request.auth.uid == 'user123'
+     * @allow (delete) User with ID 'user123' can delete a job alert under their profile: request.auth.uid == 'user123'
+     * @deny (create) User with ID 'user456' cannot create a job alert under user 'user123' profile: request.auth.uid != 'user123'
+     * @principle Enforces document ownership for all operations.
+     */
+    match /users/{userId}/job_alerts/{jobAlertId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId);
+      allow update: if isOwner(userId) && isExistingOwner(userId);
+      allow delete: if isOwner(userId) && isExistingOwner(userId);
+    }
+
+    /**
+     * @description Rules for the /users/{userId}/emails/{emailId} collection.
+     * @path /users/{userId}/emails/{emailId}
+     * @allow (create) User with ID 'user123' can create an email under their profile: request.auth.uid == 'user123'
+     * @allow (get) User with ID 'user123' can read an email under their profile: request.auth.uid == 'user123'
+     * @allow (update) User with ID 'user123' can update an email under their profile: request.auth.uid == 'user123'
+     * @allow (delete) User with ID 'user123' can delete an email under their profile: request.auth.uid == 'user123'
+     * @deny (create) User with ID 'user456' cannot create an email under user 'user123' profile: request.auth.uid != 'user123'
+     * @principle Enforces document ownership for all operations.
+     */
+    match /users/{userId}/emails/{emailId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId);
+      allow update: if isOwner(userId) && isExistingOwner(userId);
+      allow delete: if isOwner(userId) && isExistingOwner(userId);
+    }
+
+    /**
+     * @description Rules for the /users/{userId}/job_applications/{jobApplicationId} collection.
+     * @path /users/{userId}/job_applications/{jobApplicationId}
+     * @allow (create) User with ID 'user123' can create a job application under their profile: request.auth.uid == 'user123'
+     * @allow (get) User with ID 'user123' can read a job application under their profile: request.auth.uid == 'user123'
+     * @allow (update) User with ID 'user123' can update a job application under their profile: request.auth.uid == 'user123'
+     * @allow (delete) User with ID 'user123' can delete a job application under their profile: request.auth.uid == 'user123'
+     * @deny (create) User with ID 'user456' cannot create a job application under user 'user123' profile: request.auth.uid != 'user123'
+     * @principle Enforces document ownership for all operations.
+     */
+    match /users/{userId}/job_applications/{jobApplicationId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId);
+      allow update: if isOwner(userId) && isExistingOwner(userId);
+      allow delete: if isOwner(userId) && isExistingOwner(userId);
+    }
+  }
+}

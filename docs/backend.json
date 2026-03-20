@@ -1,0 +1,218 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the AI Career Compass application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user.",
+          "format": "uuid"
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the user.",
+          "format": "email"
+        },
+        "name": {
+          "type": "string",
+          "description": "Full name of the user."
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "name"
+      ]
+    },
+    "Resume": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Resume",
+      "type": "object",
+      "description": "Represents a user's resume.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the resume."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Resume)"
+        },
+        "rawText": {
+          "type": "string",
+          "description": "The raw text content of the resume, extracted from the PDF."
+        },
+        "formattedContent": {
+          "type": "string",
+          "description": "The AI-formatted content of the resume."
+        },
+        "embedding": {
+          "type": "array",
+          "description": "Embedding representation of the resume for job matching.",
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "rawText",
+        "formattedContent"
+      ]
+    },
+    "Job": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Job",
+      "type": "object",
+      "description": "Represents a job posting fetched from the Adzuna API.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the job posting."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the job posting."
+        },
+        "company": {
+          "type": "string",
+          "description": "Company offering the job."
+        },
+        "location": {
+          "type": "string",
+          "description": "Location of the job."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the job duties."
+        },
+        "embedding": {
+          "type": "array",
+          "description": "Embedding representation of the job for job matching.",
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "company",
+        "location",
+        "description"
+      ]
+    },
+    "JobMatch": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "JobMatch",
+      "type": "object",
+      "description": "Represents a match between a user's resume and a job posting.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the job match."
+        },
+        "resumeId": {
+          "type": "string",
+          "description": "Reference to Resume. (Relationship: Resume 1:N JobMatch)"
+        },
+        "jobId": {
+          "type": "string",
+          "description": "Reference to Job. (Relationship: Job 1:N JobMatch)"
+        },
+        "similarityScore": {
+          "type": "number",
+          "description": "Cosine similarity score between the resume and job embeddings."
+        }
+      },
+      "required": [
+        "id",
+        "resumeId",
+        "jobId",
+        "similarityScore"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Collection to store user profiles. This uses path-based ownership. Only the user with the matching userId can access their document.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/resumes/{resumeId}",
+        "definition": {
+          "entityName": "Resume",
+          "schema": {
+            "$ref": "#/backend/entities/Resume"
+          },
+          "description": "Collection to store user resumes.  Located under the user's document to enforce ownership. Only the user with the matching userId can access their resumes.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "resumeId",
+              "description": "The unique identifier of the resume."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/jobs/{jobId}",
+        "definition": {
+          "entityName": "Job",
+          "schema": {
+            "$ref": "#/backend/entities/Job"
+          },
+          "description": "Collection to store job postings fetched from the Adzuna API. These are globally accessible and do not belong to a specific user.",
+          "params": [
+            {
+              "name": "jobId",
+              "description": "The unique identifier of the job posting."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/job_matches/{jobMatchId}",
+        "definition": {
+          "entityName": "JobMatch",
+          "schema": {
+            "$ref": "#/backend/entities/JobMatch"
+          },
+          "description": "Collection to store job matches between resumes and job postings. Consider moving under `/users/{userId}` if only accessed by the user.",
+          "params": [
+            {
+              "name": "jobMatchId",
+              "description": "The unique identifier of the job match."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

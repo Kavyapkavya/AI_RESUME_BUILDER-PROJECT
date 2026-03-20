@@ -1,0 +1,113 @@
+Included top-level files (if present):
+- package.json
+- tsconfig.json
+- next.config.ts
+- postcss.config.js
+- tailwind.config.ts
+- apphosting.yaml
+- firestore.rules
+- components.json
+- SETUP_INSTRUCTIONS.md
+- ENV_SETUP.md
+- MONGODB_SETUP.md
+- TROUBLESHOOTING_LOGIN.md
+- docs/ (all files)
+- public/ (all files)
+- src/ (all files)
+
+Files scanned under `src/` (partial/full list):
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\types\user.ts
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\types\resume.ts
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\types\pdfjs-dist.d.ts
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\utils\loadPdfJs.ts
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\dashboard-nav.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\app\favicon.ico
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\app\globals.css
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\auth\signup-form.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\auth\protected-route.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\auth\login-form.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\app\page.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\checkbox.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\app\dashboard\page.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\label.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\input.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\form.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\dropdown-menu.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\table.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\switch.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\slider.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\skeleton.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\sidebar.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\app\login\page.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\sheet.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\separator.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\select.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\scroll-area.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\radio-group.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\progress.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\popover.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\menubar.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\dialog.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\tooltip.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\toaster.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\toast.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\textarea.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\tabs.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\collapsible.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\app\signup\page.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\chart.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\app\dashboard\layout.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\carousel.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\card.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\app\dashboard\mock-interviews\page.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\calendar.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\hooks\use-toast.ts
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\button.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\hooks\use-mobile.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\badge.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\avatar.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\alert.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\alert-dialog.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\ui\accordion.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\app\layout.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\app\dashboard\upskilling-suggestions\page.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\app\dashboard\resume-feedback\page.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\ai\genkit.ts
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\ai\dev.ts
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\resume-form.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\resume-display.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\icons.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\components\api-response-display.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\lib\utils.ts
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\lib\placeholder-images.ts
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\lib\placeholder-images.json
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\lib\pdfLoader.ts
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\lib\mongodb.ts
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\lib\db.ts
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\contexts\AuthContext.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\app\dashboard\job-recommender\page.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\app\dashboard\resume-builder\page.tsx
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\services\youtube.ts
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\services\adzuna.ts
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\ai\flows\suggest-upskilling.ts
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\ai\flows\simulate-technical-interview.ts
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\ai\flows\match-jobs-to-resume.ts
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\ai\flows\get-resume-feedback.ts
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\ai\flows\format-resume.ts
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\app\api\auth\signup\route.ts
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\app\api\auth\me\route.ts
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\app\api\auth\logout\route.ts
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\src\app\api\auth\login\route.ts
+
+Files scanned under `docs/`:
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\docs\blueprint.md
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\docs\backend.json
+
+Files scanned under `public/`:
+c:\Users\Kavya P\Documents\Final_ai_resume[B]\Final_ai_resume\public\pdf.worker.min.mjs
+
+Notes:
+- `firebase-service-account.json` was explicitly excluded for safety.
+- `node_modules/` and build artifacts were not included.
+
+If you want the full file list in a different format (CSV, JSON) or want me to recreate the ZIP exactly and show its actual archive entries, tell me which and I will proceed.
